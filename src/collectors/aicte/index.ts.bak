@@ -1,0 +1,8 @@
+import { env } from '../../config/env.js';
+import { ConfigurableHtmlCollector } from '../shared/configurable-collector.js';
+
+export const aicteCollector = new ConfigurableHtmlCollector({
+  name: 'aicte', displayName: 'AICTE', url: env.AICTE_SOURCE_URL || 'https://internship.aicte-india.org/', enabled: Boolean(env.AICTE_SOURCE_URL),
+  defaultType: 'Internship', selectors: { item: '.internship-card, .card, article', title: 'h2, h3, .title', company: '.company, .organisation',
+    description: '.description, .card-text', location: '.location', deadline: '.deadline', applyLink: 'a[href]', logo: 'img' }
+});

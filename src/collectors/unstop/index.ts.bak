@@ -1,0 +1,8 @@
+import { env } from '../../config/env.js';
+import { ConfigurableHtmlCollector } from '../shared/configurable-collector.js';
+
+export const unstopCollector = new ConfigurableHtmlCollector({
+  name: 'unstop', displayName: 'Unstop', url: env.UNSTOP_SOURCE_URL || 'https://unstop.com/opportunities', enabled: Boolean(env.UNSTOP_SOURCE_URL),
+  selectors: { item: '.opportunity-card, .card, article', title: 'h2, h3, .title', company: '.company, .organization',
+    description: '.description, .card-text', location: '.location', deadline: '.deadline', type: '.type, .category', applyLink: 'a[href]', logo: 'img' }
+});
